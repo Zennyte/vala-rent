@@ -9,6 +9,10 @@ const raw = process.env.DATABASE_URL || process.env.POSTGRES_URL || "postgres://
 const u = new URL(raw.trim().replace(/^["']|["']$/g, ""));
 const local = ["127.0.0.1", "localhost"].includes(u.hostname);
 u.search = "";
+// Supabase's pooler in transaction mode (port 6543) freezes when several queries are sent back to back on one
+// connection, which this client does when a page runs more queries than it has connections. Session mode
+// (same host, port 5432) handles that, so use it.
+if (u.hostname.endsWith(".pooler.supabase.com") && u.port === "6543") u.port = "5432";
 const url = u.toString();
 const g = globalThis as unknown as { __sql?: postgres.Sql };
 export const sql =
