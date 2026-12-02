@@ -1,26 +1,52 @@
 @import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Vala Rent a Car
+   ink  #121A2B  night-road navy for text and the dark band
+   paper #F2F4F6 cool light grey page
+   cobalt #2443A6 the brand blue (actions, links)
+   brass #D9A441  small warm accent: prices, the road line
+   line #D8DEE6, muted #5A6478 */
+@theme {
+  --color-ink: #121A2B;
+  --color-ink-2: #1C2740;
+  --color-paper: #F2F4F6;
+  --color-card: #FFFFFF;
+  --color-cobalt: #2443A6;
+  --color-cobalt-2: #1B3483;
+  --color-brass: #D9A441;
+  --color-line: #D8DEE6;
+  --color-muted: #5A6478;
+  --color-ok: #1E7A4C;
+  --color-warn: #A35D00;
+  --color-bad: #B42318;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* form controls share one look (in the components layer so utility classes can still adjust them) */
+@layer components {
+.field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--color-muted); }
+.input { height: 46px; width: 100%; border: 1px solid var(--color-line); border-radius: 10px; background: #fff; padding: 0 12px;
+  font: 500 15px/1 var(--font-sans); color: var(--color-ink); }
+textarea.input { height: auto; padding: 10px 12px; line-height: 1.4; }
+.input:focus { border-color: var(--color-cobalt); outline: none; box-shadow: 0 0 0 3px rgb(36 67 166 / .15); }
+.input[aria-invalid="true"] { border-color: var(--color-bad); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 10px;
+  background: var(--color-cobalt); color: #fff; font-weight: 700; font-size: 15px; transition: background .2s; cursor: pointer; }
+.btn:hover { background: var(--color-cobalt-2); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn-ghost { background: transparent; color: var(--color-ink); border: 1px solid var(--color-line); }
+.btn-ghost:hover { background: #fff; }
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* the road: a dashed brass centre line under the cars */
+.road { height: 2px; background: repeating-linear-gradient(90deg, var(--color-brass) 0 22px, transparent 22px 40px); }
+@keyframes drive-in { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drive-in { animation: drive-in .9s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .drive-in { animation: none; } }

@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vala Rent a Car (demo)
 
-## Getting Started
+A full car-rental website built by Nisja Studio: live availability, booking with pay-at-pickup, a private link for
+customers to view or cancel, and an admin panel for bookings, a fleet calendar, cars and photos, prices (seasons,
+longer-rental discounts, extras, pickup places), every site text in Albanian, English and German, and settings.
+Vala Rent a Car is a fictional company.
 
-First, run the development server:
+## How it works
+- Next.js 16 (App Router, server actions) on Vercel, Postgres on Supabase.
+- The database itself refuses two overlapping bookings for the same car (exclusion constraint in
+  `db/migrations/001_init.sql`), so two people booking at the same moment can't both succeed.
+- Prices are computed on the server (`src/lib/pricing.ts`) and saved on each booking.
+- Supabase's public REST API is closed with row-level security; the site talks to Postgres directly.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Environment
+- `DATABASE_URL`: Supabase connection string, "Transaction pooler" (port 6543). Required.
+- `SESSION_SECRET`: optional; if missing, admin sessions are signed with a key derived from `DATABASE_URL`.
+- `RESEND_API_KEY`: optional, for confirmation emails (not wired yet).
+
+## First run
+Open `/admin`: the first visit shows a one-time page to create the owner account. Later staff accounts are added
+in Settings.
+
+## Local development
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+node scripts/localdb.mjs      # real Postgres on 127.0.0.1:5433 with schema and demo data
+npm run dev
+python3 tests/e2e.py          # full booking, race, admin and cancel test (run node tests/cleanup.mjs first)
+```

@@ -1,0 +1,35 @@
+// Admin panel words, Albanian and English (the owner switches in the sidebar).
+export type ALang = "sq" | "en";
+const A = {
+  dashboard: ["Paneli", "Dashboard"], bookings: ["Rezervimet", "Bookings"], calendar: ["Kalendari", "Calendar"], cars: ["Makinat", "Cars"],
+  prices: ["Çmimet", "Prices"], texts: ["Tekstet e faqes", "Site texts"], settings: ["Cilësimet", "Settings"], logout: ["Dil", "Log out"],
+  view_site: ["Shiko faqen", "View site"], login: ["Hyr", "Log in"], email: ["Email", "Email"], password: ["Fjalëkalimi", "Password"],
+  bad_login: ["Email ose fjalëkalim i gabuar.", "Wrong email or password."], too_many: ["Shumë tentime. Provoni pas 15 minutash.", "Too many attempts. Try again in 15 minutes."],
+  setup_title: ["Krijo llogarinë e pronarit", "Create the owner account"], setup_hint: ["Kjo bëhet vetëm një herë. Fjalëkalimi së paku 10 shkronja.", "This happens only once. Password at least 10 characters."],
+  name: ["Emri", "Name"], create: ["Krijo", "Create"], save: ["Ruaj", "Save"], saved: ["U ruajt.", "Saved."], add: ["Shto", "Add"], delete: ["Fshi", "Delete"],
+  today_pickups: ["Marrje sot", "Pickups today"], today_returns: ["Kthime sot", "Returns today"], pending: ["Në pritje", "Waiting"], upcoming: ["Të ardhshme (7 ditë)", "Next 7 days"],
+  revenue_month: ["Të ardhura këtë muaj", "Revenue this month"], new_bookings: ["Rezervime të reja për konfirmim", "New bookings to confirm"], none: ["Asgjë këtu.", "Nothing here."],
+  ref: ["Nr.", "Ref"], customer: ["Klienti", "Customer"], car: ["Makina", "Car"], dates: ["Datat", "Dates"], total: ["Totali", "Total"], status: ["Statusi", "Status"],
+  all: ["Të gjitha", "All"], search: ["Kërko emër, email, nr.", "Search name, email, ref"], filter: ["Filtro", "Filter"],
+  confirm: ["Konfirmo", "Confirm"], picked_up: ["U mor", "Picked up"], returned: ["U kthye", "Returned"], cancel: ["Anulo", "Cancel"], no_show: ["Nuk erdhi", "No-show"],
+  st_pending: ["Në pritje", "Waiting"], st_confirmed: ["Konfirmuar", "Confirmed"], st_picked_up: ["Në qira", "On rent"], st_returned: ["Kthyer", "Returned"],
+  st_cancelled: ["Anuluar", "Cancelled"], st_no_show: ["Nuk erdhi", "No-show"], st_blocked: ["Servis / bllok", "Service / block"],
+  phone: ["Telefoni", "Phone"], country: ["Shteti", "Country"], birth: ["Datëlindja", "Born"], flight: ["Fluturimi", "Flight"], notes: ["Shënime nga klienti", "Customer notes"],
+  admin_note: ["Shënim i brendshëm", "Internal note"], pickup: ["Marrja", "Pickup"], ret: ["Kthimi", "Return"], extras: ["Ekstra", "Extras"], deposit: ["Depozita", "Deposit"],
+  block_car: ["Blloko makinën (servis)", "Block car (service)"], from: ["Nga", "From"], to: ["Deri", "To"], reason: ["Arsyeja", "Reason"], block: ["Blloko", "Block"],
+  unblock: ["Hiq bllokun", "Remove block"], new_car: ["Makinë e re", "New car"], edit: ["Ndrysho", "Edit"], active: ["Aktive në faqe", "Shown on site"], hidden: ["E fshehur", "Hidden"],
+  make: ["Marka", "Make"], model: ["Modeli", "Model"], year: ["Viti", "Year"], category: ["Kategoria", "Category"], seats: ["Ulëse", "Seats"], doors: ["Dyer", "Doors"], bags: ["Valixhe", "Bags"],
+  gearbox: ["Kambio", "Gearbox"], fuel: ["Karburanti", "Fuel"], daily: ["Çmimi për ditë (€)", "Price per day (€)"], min_age: ["Mosha min.", "Min. age"], order: ["Renditja", "Order"],
+  photo: ["Foto", "Photo"], photo_hint: ["Ngarko foto (zvogëlohet automatikisht). Pa foto, faqja vizaton makinën.", "Upload a photo (resized automatically). Without one, the site draws the car."],
+  remove_photo: ["Hiq foton", "Remove photo"], desc: ["Përshkrimi", "Description"], seasons: ["Sezonet (çmimi rritet ose ulet)", "Seasons (price goes up or down)"],
+  multiplier: ["Shumëzuesi (1.3 = +30%)", "Multiplier (1.3 = +30%)"], discounts: ["Zbritje për ditë të shumta", "Longer-rental discounts"], min_days: ["Nga sa ditë", "From days"],
+  percent: ["Zbritja %", "Discount %"], locations: ["Vendet e marrjes", "Pickup places"], fee: ["Tarifa (€)", "Fee (€)"], price: ["Çmimi (€)", "Price (€)"], per: ["Për", "Per"],
+  per_day: ["ditë", "day"], per_rental: ["qira", "rental"], max_qty: ["Sasia max.", "Max qty"], company: ["Kompania", "Company"], city: ["Qyteti", "City"], hours: ["Orari", "Hours"],
+  booking_rules: ["Rregullat e rezervimit", "Booking rules"], buffer: ["Orë pastrimi mes qirave", "Cleaning hours between rentals"], lead: ["Sa orë para mund të rezervohet", "Minimum hours before pickup"],
+  max_days: ["Ditë maksimale", "Maximum days"], account: ["Llogaria ime", "My account"], new_password: ["Fjalëkalim i ri", "New password"], team: ["Stafi", "Staff"],
+  add_staff: ["Shto staf (mund të menaxhojë rezervimet)", "Add staff (can manage bookings)"], role: ["Roli", "Role"], texts_hint: ["Ndryshoni çdo tekst të faqes në tri gjuhë. Ndryshimet shfaqen menjëherë.", "Edit any text on the site in three languages. Changes show immediately."],
+  days_n: ["ditë", "days"], open: ["Hap", "Open"], back: ["Kthehu", "Back"], err_overlap: ["Makina është e zënë në këto data.", "The car is busy on these dates."], err_short: ["Fjalëkalimi duhet të ketë së paku 10 shkronja.", "Password must be at least 10 characters."],
+  activity: ["Aktiviteti i fundit", "Recent activity"], free: ["e lirë", "free"], prev: ["← Mbrapa", "← Back"], next: ["Para →", "Forward →"], today: ["Sot", "Today"],
+} as const;
+export type AKey = keyof typeof A;
+export const a = (l: ALang, k: AKey) => A[k][l === "en" ? 1 : 0];
