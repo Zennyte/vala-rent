@@ -16,8 +16,13 @@ export const sql =
   postgres(url, {
     prepare: false,
     ssl: local ? false : "require",
-    max: process.env.NODE_ENV === "production" ? 5 : 3,
-    idle_timeout: 20,
+    max: 3,
+    // Vercel pauses the server between visits. A connection left open across a pause is dead when the next
+    // visitor arrives, so idle connections close after 2 s and a connection attempt gives up after 10 s.
+    idle_timeout: 2,
+    connect_timeout: 10,
+    max_lifetime: 60 * 5,
+    fetch_types: false,
     types: { date: { to: 1082, from: [1082], serialize: (x: string) => x, parse: (x: string) => x }, numeric: { to: 1700, from: [1700], serialize: (x: number) => String(x), parse: (x: string) => Number(x) } },
   });
 if (process.env.NODE_ENV !== "production") g.__sql = sql;
